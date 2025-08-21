@@ -30,6 +30,7 @@
 enum MessageType {
   image,
   text,
+  stream,
 
   /// Only supported on android and ios
   voice,
@@ -38,6 +39,8 @@ enum MessageType {
   bool get isImage => this == image;
 
   bool get isText => this == text;
+
+  bool get isStream => this == stream;
 
   bool get isVoice => this == voice;
 
@@ -50,6 +53,8 @@ enum MessageType {
       return image;
     } else if (type == text.name.toLowerCase()) {
       return text;
+    } else if (type == stream.name.toLowerCase()) {
+      return stream;
     } else if (type == voice.name.toLowerCase()) {
       return voice;
     } else if (type == custom.name.toLowerCase()) {

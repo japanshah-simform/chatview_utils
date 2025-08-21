@@ -39,6 +39,7 @@ class Message {
     this.voiceMessageDuration,
     this.updateAt,
     this.update,
+    this.stream,
     MessageStatus status = MessageStatus.pending,
     Reaction? reaction,
   })  : reaction = reaction ?? Reaction(reactions: [], reactedUserIds: []),
@@ -48,7 +49,7 @@ class Message {
               !messageType.isVoice,
           'Voice messages are only supported with android and ios platform',
         );
-
+  final Stream<String>? stream;
   factory Message.fromJson(Map<String, dynamic> json) {
     final replyMessageData = json[_replyMessage];
     final updateData = json[_update];
@@ -74,6 +75,7 @@ class Message {
           MessageStatus.pending,
       update: updateData is Map<String, dynamic> ? updateData : null,
       updateAt: DateTime.tryParse(json[_updateAt].toString()),
+      stream: null, // Streams cannot be reconstructed from JSON directly
     );
   }
 
@@ -181,6 +183,7 @@ class Message {
     DateTime? updateAt,
     Map<String, String>? update,
     bool forceNullValue = false,
+    Stream<String>? stream,
   }) {
     return Message(
       id: id ?? this.id,
@@ -196,6 +199,7 @@ class Message {
       updateAt: forceNullValue ? updateAt : updateAt ?? this.updateAt,
       update: forceNullValue ? update : update ?? this.update,
       status: status ?? this.status,
+      stream: stream ?? this.stream,
     );
   }
 
